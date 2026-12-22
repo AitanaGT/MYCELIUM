@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYCELIUM — tipografía en crecimiento</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,700&display=swap">
+<link rel="icon" type="image/png" href="assets/mycelium-icon.png">
+</head>
+<body>
+<div id="splash" role="dialog" aria-label="Pantalla de inicio">
+  <div class="sp-bar"><span class="sp-logo">MYCELIUM®</span><span>Tipografía experimental // 2026-2027</span></div>
+  <div id="splash-host"><div id="canvas-container"></div></div>
+  <div class="sp-bar sp-bot"><span>Aitana Galván // 4ºGB</span><button id="sp-enter" type="button">Entrar<i>→</i></button><span>Escuela Superior de Diseño de Madrid</span></div>
+</div>
+<main id="experience">
+  <header class="topbar">
+    <div class="logo">MYCELIUM<span>®</span></div>
+    <nav><button id="nav-info" aria-current="true">Info</button><button id="nav-tool">Herramienta</button><button id="nav-spec">Tipografía</button></nav>
+    <div class="status" id="status">Sistema biológico / 001</div>
+  </header>
+
+  <section id="view-tool" hidden>
+    <footer class="bottom">
+      <div class="row">
+        <input id="word" class="word" type="text" placeholder="Escribe una palabra o varias palabras..." autocomplete="off" spellcheck="false" aria-label="Texto a transformar">
+        <button id="start" class="primary">Sembrar</button>
+      </div>
+      <div class="row tools">
+        <div class="palettes" id="palettes" role="radiogroup" aria-label="Paleta cromática"></div>
+        <div class="sliders">
+          <label>Velocidad<input id="speed" type="range" min="4" max="20" value="10"></label>
+          <label>Densidad<input id="dens" type="range" min="40" max="160" value="100"></label>
+          <label>Expansión<input id="exp" type="range" min="30" max="100" value="80"></label>
+        </div>
+        <div class="legend" id="leg">Deformación 0%</div>
+        <div class="controls"><button id="reset">Reiniciar</button><button id="png">PNG</button><button id="rec">Grabar</button></div>
+      </div>
+      <div class="row editor" id="editor" hidden><span class="lab">Paleta propia (oscuro → claro)</span><input type="color" value="#2a0a5e"><input type="color" value="#c8157a"><input type="color" value="#ff6a13"><input type="color" value="#1fd1c3"><input type="color" value="#f6f0a0"><button id="savepal" class="primary">Guardar paleta</button><button id="closepal">Cerrar</button></div>
+      <p class="hint">Pasa el cursor sobre la masa: la lente la amplía. La colonia sigue viva y tantea hacia el cursor. Haz clic en el tablero para sembrar nuevas masas.</p>
+    </footer>
+  </section>
+
+  <section id="view-info">
+    <div class="info">
+      <h2>Un sistema tipográfico<br>que crece y deja de leerse.</h2>
+      <div class="cols">
+        <article><h3>01 Concepto</h3><p>MYCELIUM traslada el comportamiento de las colonias fúngicas en placas de Petri a un sistema de transformación digital de la escritura. La tipografía deja de ser una forma estable y pasa a comportarse como un organismo: aparece, crece, se expande, se acumula y ocupa.</p></article>
+        <article><h3>02 Proceso</h3><p class="flow">TEXTO → CRECIMIENTO → DEFORMACIÓN → ACUMULACIÓN → MASA</p><p>El usuario escribe una o varias palabras. Cada una inicia su propia colonia, que crece de forma independiente hasta fundirse con las vecinas. El resultado final debe ser una masa ilegible.</p></article>
+        <article><h3>03 Sistema</h3><p>Cada palabra se descompone en los puntos de su contorno vectorial (<i>textToPoints</i> de p5.js). Esos vectores se desplazan sobre su normal con ruido, en tres capas superpuestas. El interior se rellena con una textura de microfibras, relieve, luz y gotas generada por código, de modo que cada palabra se convierte en un único organismo, con una pelusa de hifas en su borde. Nada es una imagen: todo se genera por reglas.</p></article>
+        <article><h3>04 Variables</h3><p>Paleta cromática, velocidad, densidad y expansión. Además, el usuario puede deformar la colonia con el ratón.</p></article>
+        <article><h3>05 Referencias</h3><p>Sympoiesis Project (Erin Collins), colonias fúngicas sobre placas de Petri, y proyectos de tipografía generativa en la que el crecimiento recorre el contorno de la letra.</p></article>
+        <article><h3>06 Tecnología</h3><p>HTML, CSS y JavaScript con p5.js. Tipografía de las colonias: MYCELIUM Regular (adaptada a partir de Switzer). Interfaz: Switzer, cargada desde Fontshare. Exportación a PNG y grabación del crecimiento en vídeo.</p></article>
+      </div>
+      <p class="credit">Aitana Galván · 4ºGB · Tipografía experimental · 2026-2027</p>
+    </div>
+  </section>
+
+  <section id="view-spec" hidden>
+    <div class="spec">
+      <div class="spec-top">
+        <div class="spec-write">
+          <div class="spec-hero" id="spec-hero" contenteditable="true" spellcheck="false" aria-label="Prueba de la tipografía: escribe aquí">MYCELIUM</div>
+          <p class="spec-note">Escribe sobre el título para probar la fuente. Solo tiene letras, números, Ñ y ñ.</p>
+        </div>
+        <aside class="spec-side">
+          <article><h3>Mayúsculas</h3><p class="glyphs set">ABCDEFGHIJKLM<br>NÑOPQRSTUVWXYZ</p></article>
+          <article><h3>Minúsculas</h3><p class="glyphs set">abcdefghijklm<br>nñopqrstuvwxyz</p></article>
+          <article><h3>Números</h3><p class="glyphs set">0123456789</p></article>
+          <article class="spec-sizes"><h3>Tamaños</h3>
+            <p class="glyphs" style="font-size:40px">hongo vivo 2026</p>
+            <p class="glyphs" style="font-size:26px">Colonia de hifas 0123456789</p>
+            <p class="glyphs" style="font-size:18px">El micelio crece desde el contorno</p>
+            <p class="glyphs" style="font-size:12px">El micelio crece desde el contorno de la letra y deja de leerse</p>
+          </article>
+        </aside>
+      </div>
+      <div class="cols spec-cols">
+        <article><h3>Ficha</h3><p>MYCELIUM Regular<br>Adaptación: Aitana Galván, a partir de Switzer<br>Juego de caracteres: A–Z, a–z, 0–9, Ñ, ñ<br>Formatos: .otf · .ttf · .woff · .woff2<br>2026</p></article>
+        <article><h3>Papel en el proyecto</h3><p>Es el punto de partida del sistema: la herramienta toma el contorno vectorial de cada letra y lo hace crecer hasta convertirlo en masa.</p></article>
+        <article><h3>Licencia</h3><p>MYCELIUM Regular parte de Switzer (Indian Type Foundry, Fontshare), cuya licencia exige permiso del titular para distribuir obras derivadas. Por eso la fuente no se ofrece para descargar desde esta web.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="./lib/p5.min.js"></script>
+<script src="./fontdata.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>
